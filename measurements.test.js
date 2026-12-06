@@ -7,6 +7,8 @@ test('decimal commas stay decimal, ambiguous or malformed numbers are rejected',
   assert.equal(decimal('30,0'), 30);
   assert.equal(decimal('82.5'), 82.5);
   assert.equal(decimal('12,5'), 12.5);
+  assert.equal(decimal('.5'), 0.5);
+  assert.equal(decimal(',5'), 0.5);
   for (const value of ['', ' ', '1,2.3', '30,,0', '3e2', 'Infinity', '1 000']) assert.ok(Number.isNaN(decimal(value)));
 });
 

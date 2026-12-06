@@ -1,7 +1,7 @@
 // Text fields keep Gboard's decimal comma intact instead of dropping it.
 export function decimal(value) {
   const text = String(value).trim();
-  return /^[0-9]+(?:[.,][0-9]+)?$/.test(text) ? Number(text.replace(',', '.')) : NaN;
+  return /^(?:[0-9]+|[0-9]*[.,][0-9]+)$/.test(text) ? Number(text.replace(',', '.')) : NaN;
 }
 
 // Keep full-precision metric values while displaying rounded measurements.
