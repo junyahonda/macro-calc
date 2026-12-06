@@ -6,8 +6,18 @@
 @media(max-width:700px){.site-header{margin:0 20px;padding:20px 0}.brand{font-size:22px;gap:8px}.brand img{width:29px;height:29px}.nav-link{padding:10px 12px;font-size:12px}nav{gap:0}main{margin:0 20px}.hero{padding:37px 0 31px}.eyebrow{font-size:8px;letter-spacing:1.5px;gap:8px;margin-bottom:20px}.small-line{width:16px}h1{font-size:48px;letter-spacing:-2px}.hero h1{margin-bottom:17px}.hero p{font-size:13px;line-height:1.8}.mobile-break{display:block}.calculator-layout{grid-template-columns:1fr;gap:20px}.panel,.results-panel{padding:24px;border-radius:18px}.panel-heading{margin-bottom:22px}.panel-heading h2{font-size:26px}.sun-icon{font-size:38px}.section-number{font-size:9px;letter-spacing:1.4px}.unit-fieldset{display:flex;margin-bottom:22px}.unit-fieldset legend{float:left;font-size:12px;padding:10px 0}.segmented label{flex:initial}.segmented span{padding:7px 9px;font-size:11px}.segmented small{font-size:10px}.field-row{gap:15px;margin-bottom:18px}.goal-options span{font-size:11px}.activity-field select{font-size:12px}.calculate-button{margin-top:23px}.form-footnote{font-size:9px;margin-top:13px}.results-panel h2{font-size:28px}.result-topline{margin-bottom:15px}.result-context{font-size:10px}.calorie-total{margin-top:22px}.calorie-total>span:first-child{font-size:73px}.macro-grid strong{font-size:35px}.macro-description{font-size:9px}.result-footer{font-size:10px}.tip-card{padding:24px 2px;gap:12px}.tip-card p{font-size:11px}.bottom-note{margin:39px 0 30px}.bottom-note p{font-size:27px}.bottom-note .section-number{font-size:8px}.site-footer{margin:0 20px;padding:23px 0;flex-wrap:wrap;gap:12px;font-size:9px}.site-footer>span:nth-child(2){display:none}.site-footer .brand{font-size:17px}.today-view{padding:34px 0 45px}.today-heading{display:block;margin-bottom:24px}.today-heading h1{font-size:42px}.today-heading p{font-size:13px}.date-field{margin-top:23px;width:100%}.date-field input{width:100%;min-width:0}.daily-summary{padding:23px}.daily-summary>div:first-child{display:block;margin-bottom:22px}.daily-summary h2{font-size:25px;margin-bottom:8px}.daily-summary p{font-size:12px}.daily-stats{grid-template-columns:1fr 1fr;gap:22px}.daily-stat strong{font-size:29px}.tracker-layout{grid-template-columns:1fr;gap:20px}.food-macro-fields .field{font-size:11px}.storage-message{font-size:12px}.empty-log{padding:27px 0}}
 @media(max-width:360px){main{margin:0 14px}.site-header,.site-footer{margin-left:14px;margin-right:14px}.brand{font-size:20px}.nav-link{padding:10px}.panel,.results-panel{padding:20px}.segmented small{display:none}h1{font-size:44px}.panel-heading h2{font-size:24px}.macro-description{font-size:8px}.macro-grid strong{font-size:31px}.goal-options span{font-size:10px}.macro-label{font-size:11px}.food-macro-fields{gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-.brand,.nav-link{min-height:44px;display:inline-flex;align-items:center}
-.segmented span{min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:3px}
+.brand,.nav-link{min-height:48px;display:inline-flex;align-items:center}
+.segmented span{min-height:48px;min-width:48px;display:flex;align-items:center;justify-content:center;gap:3px}
 .segmented small{margin-left:0}
-.result-footer a,.bottom-note a{min-height:44px}
+.result-footer a,.bottom-note a{min-height:48px}
+.delete-food{min-width:48px;height:48px;flex-shrink:0}
 @media(max-width:400px){.field-row:has(#us-height:not([hidden])){grid-template-columns:1fr}.height-us{gap:12px}}
+:root{color-scheme:light}
+@media(prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#121e19;--surface:#1c2c24;--text:#e3ebdf;--text-muted:#abbcaf;--border:#415448;--soft:#293c31;--error:#ffaea2;--primary-action:#c8dca8;--primary-action-fg:#19291f;--shadow:none}
+  .nav-link.active{color:var(--text)}
+  .goal-options input:checked+span{border-color:var(--protein)}
+  input:focus,select:focus{border-color:var(--protein)}
+  .primary-button:hover{background:#e1edce;color:var(--primary-action-fg)}
+  .skip-link{background:var(--protein);color:var(--bg)}
+}
