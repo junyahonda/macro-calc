@@ -1,4 +1,5 @@
 import { calculate, DEFAULT_PROFILE, validProfile, totalFood, validFood, localDate } from './calculator.js';
+import { decimal, readMeasurements } from './measurements.js';
 
 const $ = id => document.getElementById(id);
 const number = value => new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format(value);
@@ -6,6 +7,7 @@ const STORAGE_KEY = 'daily-macros-v1';
 let savedProfile = null;
 let logs = {};
 let currentUnits = 'metric';
+let displayedMeasurements;
 let date = localDate();
 
 try {
@@ -22,6 +24,22 @@ function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile: savedProfile, logs })); }
   catch { $('storage-message').hidden = false; }
 }
+
+function measurementFields() {
+  return Object.fromEntries(['height', 'feet', 'inches', 'weight'].map(key => [key, $(key).value]));
+}
+
+function validateDecimal(input) {
+  const value = decimal(input.value);
+  const min = Number(input.getAttribute('min'));
+  const max = Number(input.getAttribute('max'));
+  input.setCustomValidity(Number.isFinite(value) && value >= min && value <= max
+    ? '' : `Enter a number from ${min} to ${max}. Use a dot or comma for decimals.`);
+}
+
+document.querySelectorAll('input[inputmode="decimal"]').forEach(input => {
+  input.addEventListener('input', () => validateDecimal(input));
+});
 
 function showMeasurements(height, weight, units) {
   const us = units === 'us';
@@ -43,19 +61,12 @@ function showMeasurements(height, weight, units) {
   currentUnits = units;
   document.querySelector(`input[name="units"][value="${units}"]`).checked = true;
   $('height-field').querySelector('label').htmlFor = us ? 'feet' : 'height';
+  displayedMeasurements = { height, weight, fields: measurementFields() };
+  for (const id of ['height', 'inches', 'weight']) validateDecimal($(id));
 }
 
 function measurements() {
-  let height = currentUnits === 'us' ? (+$('feet').value * 12 + +$('inches').value) * 2.54 : +$('height').value;
-  let weight = +$('weight').value / (currentUnits === 'us' ? 2.2046226218 : 1);
-  // Keep rounded US representations of the supported endpoints valid.
-  if (currentUnits === 'us') {
-    if (height >= 99.87 && height < 100) height = 100;
-    if (height > 250 && height <= 250.13) height = 250;
-    if (weight >= 29.97 && weight < 30) weight = 30;
-    if (weight > 300 && weight <= 300.03) weight = 300;
-  }
-  return { height, weight };
+  return readMeasurements(measurementFields(), currentUnits, displayedMeasurements);
 }
 
 function readProfile() {
@@ -166,7 +177,7 @@ $('food-form').addEventListener('submit', event => {
   event.preventDefault();
   if (!savedProfile) return;
   const food = { id: crypto.randomUUID(), name: $('food-name').value.trim() };
-  for (const key of ['calories', 'protein', 'carbs', 'fat']) food[key] = +$(`food-${key}`).value;
+  for (const key of ['calories', 'protein', 'carbs', 'fat']) food[key] = decimal($(`food-${key}`).value);
   if (!validFood(food)) {
     $('food-error').textContent = 'Add a food name, calories, and valid amounts for each macro.';
     $('food-error').hidden = false;
@@ -213,3 +224,8 @@ document.querySelector(`input[name="goal"][value="${initial.goal}"]`).checked = 
 showMeasurements(initial.height, initial.weight, initial.units);
 renderTargets(initial, !savedProfile);
 navigate();
+
+// Registration failure must never prevent calculating or using the log.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}

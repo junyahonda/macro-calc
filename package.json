@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node --check app.js && node --check calculator.js",
+    "check": "node --check app.js && node --check calculator.js && node --check measurements.js && node --check sw.js",
     "build": "node build.js",
     "start": "python3 -m http.server 3000 --bind 0.0.0.0"
   }

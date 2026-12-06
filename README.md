@@ -30,3 +30,9 @@ npm run build
 The GitHub Actions workflow tests pull requests and builds/deploys `main` to GitHub Pages. Configure the repository's Pages build type as `workflow`. The custom domain is `macros.junyahonda.com`, with a DNS CNAME from `macros` to `junyahonda.github.io`. Enable HTTPS after GitHub issues the certificate.
 
 The daily log accepts nutrition values from food labels or recipes. It does not perform food lookups and does not sync across devices. Dates use the local calendar, not UTC. Targets apply across the log, including previously logged days.
+
+## On your phone
+
+Decimal fields accept a dot or comma. Switching measurement units keeps full-precision values until you edit a field. The color theme follows your device, and controls have at least 48px touch targets.
+
+After the first successful online visit, a service worker caches the app so it can reopen offline, including the saved profile and log. Chrome's Install app / Add to home screen can launch it as a standalone app. First-time loading and receiving updates require an internet connection. When changing cached assets, increment the cache version in `sw.js`.
