@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f0">
+  <meta name="description" content="Find your daily calorie and macro targets, then keep track of what you eat. A simple, private calculator for your everyday nutrition.">
+  <title>Daily macros — Make room for feeling good</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#calculator" aria-label="Daily macros home"><img src="./favicon.svg" alt="" width="34" height="34"><span>daily<span class="brand-light">macros</span><span class="brand-dot">.</span></span></a>
+    <nav aria-label="Main navigation"><a href="#calculator" class="nav-link active" aria-current="page">Calculator</a><a href="#today" class="nav-link">My day</a></nav>
+  </header>
+
+  <main id="main">
+    <p id="storage-message" class="storage-message" role="status" hidden>Your browser can’t save right now. Your changes will last until you close or reload this page.</p>
+    <section id="calculator-view" aria-labelledby="hero-title">
+      <div class="hero">
+        <div class="eyebrow"><span class="small-line"></span> A SIMPLE START TO EATING WELL</div>
+        <h1 id="hero-title">Your goals.<br>Your daily <em>balance.</em></h1>
+        <p>Less guesswork. More feeling good.<br class="mobile-break"> Find the calories and macros that work for you.</p>
+      </div>
+
+      <div class="calculator-layout">
+        <section class="panel input-panel" aria-labelledby="details-title">
+          <div class="panel-heading"><div><span class="section-number">01 / ABOUT YOU</span><h2 id="details-title">Let’s make it personal.</h2></div><span class="sun-icon" aria-hidden="true">✳</span></div>
+          <form id="calculator-form">
+            <fieldset class="unit-fieldset"><legend>Measurements</legend><div class="segmented"><label><input type="radio" name="units" value="metric" checked><span>Metric <small>kg, cm</small></span></label><label><input type="radio" name="units" value="us"><span>US <small>lb, ft</small></span></label></div></fieldset>
+            <div class="field-row">
+              <label class="field">Age <div class="input-unit"><input id="age" name="age" type="number" inputmode="numeric" min="18" max="100" step="1" value="30" required><span>years</span></div></label>
+              <label class="field">Sex <select id="sex" name="sex"><option value="male">Male</option><option value="female">Female</option></select></label>
+            </div>
+            <div class="field-row">
+              <div class="field" id="height-field"><label for="height">Height</label><div id="metric-height" class="input-unit"><input id="height" name="height" type="number" inputmode="decimal" min="100" max="250" step="0.1" value="175" required><span>cm</span></div><div id="us-height" class="height-us" hidden><div class="input-unit"><input id="feet" aria-label="Height in feet" type="number" inputmode="numeric" min="3" max="8" step="1" disabled required><span>ft</span></div><div class="input-unit"><input id="inches" aria-label="Additional height in inches" type="number" inputmode="decimal" min="0" max="11.9" step="0.1" disabled required><span>in</span></div></div></div>
+              <label class="field">Weight <div class="input-unit"><input id="weight" name="weight" type="number" inputmode="decimal" min="30" max="300" step="0.1" value="75" required><span id="weight-unit">kg</span></div></label>
+            </div>
+            <label class="field activity-field">How active is your usual week?<select id="activity" name="activity"><option value="sedentary">Mostly sitting · little exercise</option><option value="light">Lightly active · 1–3 workouts</option><option value="moderate" selected>Moderately active · 3–5 workouts</option><option value="active">Very active · 6–7 workouts</option><option value="veryActive">Extra active · physical job + training</option></select></label>
+            <fieldset class="goal-fieldset"><legend>What’s your goal?</legend><div class="goal-options"><label><input name="goal" type="radio" value="lose"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6l14 12m-8 0h8v-8"/></svg>Lose fat</span></label><label><input name="goal" type="radio" value="maintain" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>Maintain</span></label><label><input name="goal" type="radio" value="gain"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18 19 6m-8 0h8v8"/></svg>Build muscle</span></label></div></fieldset>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <button class="primary-button calculate-button" type="submit">Find my daily targets <span aria-hidden="true">↗</span></button>
+            <p class="form-footnote">For adults 18+. Your details stay in this browser.</p>
+          </form>
+        </section>
+
+        <div class="results-column">
+          <section class="results-panel" aria-labelledby="results-title" tabindex="-1" id="results">
+            <div class="result-topline"><span class="section-number">02 / YOUR DAILY BALANCE</span><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m11 16 4 4 7-8"/></svg></div>
+            <h2 id="results-title">A starting point for you.</h2>
+            <p class="result-context" id="result-context">Example plan · make it yours with your details</p>
+            <div class="calorie-total"><span id="calorie-target">2,630</span><span class="calorie-unit">calories / day</span></div>
+            <div class="macro-bar" aria-hidden="true"><span id="protein-bar"></span><span id="carbs-bar"></span><span id="fat-bar"></span></div>
+            <div class="macro-grid"><div><span class="macro-label"><i class="dot protein-dot"></i>Protein</span><strong><span id="protein-target">120</span><small>g</small></strong><span class="macro-description">Build & recover</span></div><div><span class="macro-label"><i class="dot carbs-dot"></i>Carbs</span><strong><span id="carbs-target">373</span><small>g</small></strong><span class="macro-description">Fuel your day</span></div><div><span class="macro-label"><i class="dot fat-dot"></i>Fat</span><strong><span id="fat-target">73</span><small>g</small></strong><span class="macro-description">Support & nourish</span></div></div>
+            <p id="floor-note" class="floor-note" hidden>We’ve kept this estimate at a general minimum. A dietitian can help you find a target that fits your needs.</p>
+            <div class="result-footer"><span id="result-footer-text">Small steps. A little consistency. Your pace.</span><a id="track-link" href="#today" hidden>Track my day <span aria-hidden="true">→</span></a></div>
+            <p class="sr-only" id="result-announcement" aria-live="polite"></p>
+          </section>
+
+          <aside class="tip-card"><span class="tip-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 25c-4-11 2-19 17-19 0 14-5 21-14 17M7 27 21 12"/></svg></span><div><h3>A guide, not a rulebook.</h3><p>These numbers are a starting point, not a perfect score. See how you feel and adjust as you go.</p></div></aside>
+          <details class="method"><summary>How are my targets calculated? <span aria-hidden="true">+</span></summary><div><p>We estimate your resting calorie needs using the Mifflin–St Jeor equation, which uses age, height, weight and sex. Then we account for your activity.</p><p>Lose fat sets a gentle 15% calorie reduction; build muscle adds 10%. Maintain uses your estimated daily needs. Estimates don’t go below 1,200 calories for women or 1,500 for men.</p><p>Protein starts at 1.6 g per kg of body weight, capped at 35% of calories. Fat gets 25%; carbs fill the rest. Rounding may cause small differences in totals.</p><p>For general adult guidance, not medical advice. Not intended during pregnancy or breastfeeding, or for people with an eating disorder or a condition affecting nutrition. A qualified professional can help with individual needs.</p></div></details>
+        </div>
+      </div>
+      <section class="bottom-note"><span class="section-number">SIMPLE NUMBERS. EVERYDAY HABITS.</span><p>You bring the goals.<br>We’ll help with the numbers.</p><a href="#today">A little progress, one day at a time <span aria-hidden="true">↗</span></a></section>
+    </section>
+
+    <section id="today-view" class="today-view" aria-labelledby="today-title" hidden>
+      <div class="today-heading"><div><div class="eyebrow"><span class="small-line"></span> ONE DAY AT A TIME</div><h1 id="today-title">A little <em>progress.</em></h1><p>Add what you eat. Keep your daily balance in view.</p></div><label class="field date-field">Your day<input type="date" id="log-date" required></label></div>
+      <div id="no-targets" class="panel no-targets"><h2>First, find your daily balance.</h2><p>Calculate your targets to start keeping track of your meals.</p><a href="#calculator" class="primary-button">Find my targets <span aria-hidden="true">↗</span></a></div>
+      <div id="tracker-content" hidden>
+        <section class="daily-summary" aria-labelledby="daily-summary-title"><div><h2 id="daily-summary-title">Your day so far</h2><p id="remaining-calories"></p></div><div class="daily-stats" id="daily-stats"></div></section>
+        <div class="tracker-layout"><section class="panel log-panel" aria-labelledby="add-food-title"><span class="section-number">A QUICK CHECK-IN</span><h2 id="add-food-title">What’s on your plate?</h2><p class="muted">Use the numbers on your food label or recipe.</p><form id="food-form"><label class="field">Food or meal<input id="food-name" type="text" maxlength="80" placeholder="e.g. Breakfast oats" required></label><label class="field">Calories<input id="food-calories" type="number" inputmode="decimal" min="1" max="10000" step="0.1" placeholder="0" required></label><div class="food-macro-fields"><label class="field">Protein (g)<input id="food-protein" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="0" required></label><label class="field">Carbs (g)<input id="food-carbs" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="0" required></label><label class="field">Fat (g)<input id="food-fat" type="number" inputmode="decimal" min="0" max="1000" step="0.1" value="0" required></label></div><p id="food-error" class="form-error" role="alert" hidden></p><button class="primary-button" type="submit">Add to my day <span aria-hidden="true">+</span></button></form></section>
+        <section class="panel meals-panel" aria-labelledby="meals-title"><div class="meals-heading"><h2 id="meals-title">On the menu</h2><span id="meal-count"></span></div><div id="food-list"></div><p class="local-note">Saved only in this browser. Clearing browser data clears your log.</p></section></div>
+      </div>
+      <p id="log-announcement" class="sr-only" aria-live="polite"></p>
+    </section>
+    <noscript><p class="panel">Please enable JavaScript to calculate your targets and keep your daily log.</p></noscript>
+  </main>
+  <footer class="site-footer"><a class="brand" href="#calculator">daily<span class="brand-light">macros</span><span class="brand-dot">.</span></a><span>A little balance goes a long way.</span><span>No account. Just you.</span></footer>
+</body>
+</html>
