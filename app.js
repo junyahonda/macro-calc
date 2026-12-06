@@ -10,15 +10,20 @@ let currentUnits = 'metric';
 let displayedMeasurements;
 let date = localDate();
 
-try {
+function readStorage() {
+ try {
   const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+  savedProfile = null;
+  logs = {};
   if (validProfile(raw?.profile)) savedProfile = raw.profile;
   if (raw?.logs && typeof raw.logs === 'object' && !Array.isArray(raw.logs)) {
     logs = Object.fromEntries(Object.entries(raw.logs)
       .filter(([key, foods]) => /^\d{4}-\d{2}-\d{2}$/.test(key) && Array.isArray(foods))
       .map(([key, foods]) => [key, foods.filter(validFood)]));
   }
-} catch { /* Ignore invalid or unavailable stored data. */ }
+ } catch { /* Ignore invalid or unavailable stored data. */ }
+}
+readStorage();
 
 function save() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ profile: savedProfile, logs })); }
@@ -101,6 +106,8 @@ $('calculator-form').addEventListener('submit', event => {
     return;
   }
   $('form-error').hidden = true;
+  // Another tab or installed window may have changed the log since startup.
+  readStorage();
   savedProfile = profile;
   save();
   const targets = renderTargets(profile);
@@ -162,6 +169,7 @@ function renderDay() {
     remove.textContent = '×';
     remove.setAttribute('aria-label', `Remove ${food.name}`);
     remove.addEventListener('click', () => {
+      readStorage();
       const index = currentFoods().findIndex(item => item.id === food.id);
       if (index !== -1) logs[date].splice(index, 1);
       save();
@@ -175,6 +183,7 @@ function renderDay() {
 
 $('food-form').addEventListener('submit', event => {
   event.preventDefault();
+  readStorage();
   if (!savedProfile) return;
   const food = { id: crypto.randomUUID(), name: $('food-name').value.trim() };
   for (const key of ['calories', 'protein', 'carbs', 'fat']) food[key] = decimal($(`food-${key}`).value);
@@ -224,6 +233,13 @@ document.querySelector(`input[name="goal"][value="${initial.goal}"]`).checked = 
 showMeasurements(initial.height, initial.weight, initial.units);
 renderTargets(initial, !savedProfile);
 navigate();
+
+window.addEventListener('storage', event => {
+  if (event.key !== STORAGE_KEY && event.key !== null) return;
+  readStorage();
+  renderTargets(savedProfile || DEFAULT_PROFILE, !savedProfile);
+  renderDay();
+});
 
 // Registration failure must never prevent calculating or using the log.
 if ('serviceWorker' in navigator) {
