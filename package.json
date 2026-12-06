@@ -1,0 +1,12 @@
+{
+  "name": "macro-calc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check app.js && node --check calculator.js",
+    "build": "node build.js",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0"
+  }
+}
