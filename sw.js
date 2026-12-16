@@ -1,5 +1,5 @@
-const CACHE = 'daily-macros-shell-v3';
-const SHELL = ['./', './index.html', './styles.css', './app.js', './calculator.js', './measurements.js',
+const CACHE = 'daily-macros-shell-v4';
+const SHELL = ['./', './index.html', './privacy.html', './styles.css', './app.js', './calculator.js', './measurements.js',
   './favicon.svg', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 const shellURLs = new Set(SHELL.map(path => new URL(path, self.registration.scope).href));
 
